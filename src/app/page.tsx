@@ -1,11 +1,9 @@
-import { Hero } from '@/components/Hero';
-import { FeatureGrid } from '@/components/FeatureGrid';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <Hero />
-      <FeatureGrid />
-    </div>
-  );
+/**
+ * Root page — redirect visitors to the login page.
+ * Authenticated users will be redirected to /dashboard by the middleware.
+ */
+export default function RootPage() {
+  redirect('/login');
 }
