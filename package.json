@@ -13,6 +13,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "jose": "^6.2.2",
     "next": "14.0.4",
     "react": "^18",
     "react-dom": "^18"
