@@ -42,3 +42,11 @@ next-env.d.ts
 
 # OS
 Thumbs.db
+# Prisma generated client
+/generated/prisma
+
+# SQLite database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
