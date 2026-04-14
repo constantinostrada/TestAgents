@@ -1,0 +1,141 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ---------------------------------------------------------------------------
+// User — authentication / system access
+// ---------------------------------------------------------------------------
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      UserRole @default(EMPLOYEE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  employee Employee?
+
+  @@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Employee — HR profile linked to a User account
+// ---------------------------------------------------------------------------
+model Employee {
+  id         String         @id @default(cuid())
+  firstName  String
+  lastName   String
+  position   String
+  department String
+  hireDate   DateTime
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  vacationRequests    VacationRequest[]
+  equipmentAssignments EquipmentAssignment[]
+
+  @@map("employees")
+}
+
+// ---------------------------------------------------------------------------
+// VacationRequest — vacation / leave requests made by employees
+// ---------------------------------------------------------------------------
+model VacationRequest {
+  id         String                @id @default(cuid())
+  startDate  DateTime
+  endDate    DateTime
+  reason     String?
+  status     VacationRequestStatus @default(PENDING)
+  reviewedAt DateTime?
+  createdAt  DateTime              @default(now())
+  updatedAt  DateTime              @updatedAt
+
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@map("vacation_requests")
+}
+
+// ---------------------------------------------------------------------------
+// Equipment — company-owned hardware / assets
+// ---------------------------------------------------------------------------
+model Equipment {
+  id           String          @id @default(cuid())
+  name         String
+  serialNumber String          @unique
+  type         EquipmentType
+  status       EquipmentStatus @default(AVAILABLE)
+  purchaseDate DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  assignments EquipmentAssignment[]
+
+  @@map("equipment")
+}
+
+// ---------------------------------------------------------------------------
+// EquipmentAssignment — tracks which employee holds which equipment
+// ---------------------------------------------------------------------------
+model EquipmentAssignment {
+  id           String    @id @default(cuid())
+  assignedAt   DateTime  @default(now())
+  returnedAt   DateTime?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  employeeId  String
+  employee    Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  equipmentId String
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@map("equipment_assignments")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+enum UserRole {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+enum VacationRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum EquipmentType {
+  LAPTOP
+  DESKTOP
+  MONITOR
+  KEYBOARD
+  MOUSE
+  HEADSET
+  PHONE
+  TABLET
+  OTHER
+}
+
+enum EquipmentStatus {
+  AVAILABLE
+  ASSIGNED
+  MAINTENANCE
+  RETIRED
+}
