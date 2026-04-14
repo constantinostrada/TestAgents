@@ -1,0 +1,72 @@
+import type { Employee, Equipment } from '@/types/equipment';
+
+export const INITIAL_EMPLOYEES: Employee[] = [
+  { id: 'emp-1', name: 'Ana García', department: 'Ingeniería', avatarInitials: 'AG' },
+  { id: 'emp-2', name: 'Carlos López', department: 'Diseño', avatarInitials: 'CL' },
+  { id: 'emp-3', name: 'María Rodríguez', department: 'Marketing', avatarInitials: 'MR' },
+  { id: 'emp-4', name: 'José Martínez', department: 'Finanzas', avatarInitials: 'JM' },
+  { id: 'emp-5', name: 'Laura Sánchez', department: 'RRHH', avatarInitials: 'LS' },
+];
+
+export const INITIAL_EQUIPMENT: Equipment[] = [
+  {
+    id: 'eq-1',
+    name: 'MacBook Pro 14"',
+    category: 'laptop',
+    serialNumber: 'MBP-2023-001',
+    status: 'asignado',
+    assignedEmployeeId: 'emp-1',
+    purchaseDate: '2023-03-15',
+    notes: 'Chip M2 Pro, 16GB RAM',
+  },
+  {
+    id: 'eq-2',
+    name: 'Dell UltraSharp 27"',
+    category: 'monitor',
+    serialNumber: 'DEL-U27-042',
+    status: 'asignado',
+    assignedEmployeeId: 'emp-2',
+    purchaseDate: '2022-11-08',
+    notes: '4K, USB-C Hub',
+  },
+  {
+    id: 'eq-3',
+    name: 'iPhone 14 Pro',
+    category: 'telefono',
+    serialNumber: 'APL-IP14-009',
+    status: 'disponible',
+    assignedEmployeeId: null,
+    purchaseDate: '2023-01-20',
+    notes: '',
+  },
+  {
+    id: 'eq-4',
+    name: 'Logitech MX Keys',
+    category: 'teclado',
+    serialNumber: 'LOG-MXK-017',
+    status: 'asignado',
+    assignedEmployeeId: 'emp-3',
+    purchaseDate: '2022-07-30',
+    notes: 'Teclado español',
+  },
+  {
+    id: 'eq-5',
+    name: 'Surface Pro 9',
+    category: 'tablet',
+    serialNumber: 'MSF-SP9-005',
+    status: 'en_mantenimiento',
+    assignedEmployeeId: null,
+    purchaseDate: '2023-05-10',
+    notes: 'En reparación - pantalla rota',
+  },
+  {
+    id: 'eq-6',
+    name: 'Logitech MX Master 3',
+    category: 'raton',
+    serialNumber: 'LOG-MXM-031',
+    status: 'disponible',
+    assignedEmployeeId: null,
+    purchaseDate: '2023-02-14',
+    notes: '',
+  },
+];
